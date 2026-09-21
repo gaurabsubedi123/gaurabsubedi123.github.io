@@ -1,0 +1,261 @@
+/* ============================================================
+   style.css — styles for Maya Torres' personal site
+   Palette: warm cream + sage green. Clean, readable type.
+============================================================ */
+
+
+/* ------------------------------------------------------------
+   COLOR & SIZE VARIABLES
+   Defined once here so the whole palette can be tweaked in one
+   place. Change a value below and it updates everywhere.
+------------------------------------------------------------ */
+:root {
+  --cream:      #F6F1E7;  /* page background */
+  --sage:       #7C8A6E;  /* primary sage (accents, links) */
+  --sage-deep:  #56634A;  /* darker sage for headings */
+  --ink:        #33372C;  /* main body text (soft near-black) */
+  --muted:      #6E7566;  /* secondary text (roles, location) */
+  --line:       #DDD8C8;  /* hairline dividers */
+
+  --column: 40rem;        /* max reading width for text */
+}
+
+
+/* ------------------------------------------------------------
+   BASE RESET
+   Remove default margins and make box sizing predictable so
+   padding never blows out an element's width.
+------------------------------------------------------------ */
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+
+/* ------------------------------------------------------------
+   BODY & GLOBAL TYPOGRAPHY
+   Nunito Sans is the clean, readable font for all body text.
+   Generous line-height keeps paragraphs easy to read.
+------------------------------------------------------------ */
+body {
+  font-family: "Nunito Sans", system-ui, -apple-system, sans-serif;
+  font-size: 1.125rem;      /* ~18px base */
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--cream);
+}
+
+
+/* ------------------------------------------------------------
+   LAYOUT CONTAINER
+   .wrap centers content in a comfortable column and adds side
+   padding so text never touches the screen edges on mobile.
+------------------------------------------------------------ */
+.wrap {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+
+/* ------------------------------------------------------------
+   SECTION SPACING & HEADINGS
+   Each section gets breathing room top and bottom. Section
+   titles use the Fraunces serif for an elegant, warm feel.
+------------------------------------------------------------ */
+.section {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.section-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--sage-deep);
+  margin-bottom: 1rem;
+}
+
+
+/* ------------------------------------------------------------
+   HERO
+   The intro band at the top. A slightly deeper cream tint and
+   a hairline underline set it apart from the sections below.
+   On wide screens the photo and text sit side by side; the
+   flex layout wraps to stacked on narrow screens.
+------------------------------------------------------------ */
+.hero {
+  background-color: #FBF7EE;             /* subtle lift from page cream */
+  border-bottom: 1px solid var(--line);
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;                        /* stacks on small screens */
+}
+
+/* Circular portrait with a soft sage ring */
+.hero-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;                      /* crops nicely to the circle */
+  border: 3px solid var(--sage);
+  flex-shrink: 0;
+}
+
+/* Maya's name — the biggest, most characteristic element */
+.hero-name {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 2.75rem;
+  line-height: 1.1;
+  color: var(--sage-deep);
+  margin-bottom: 0.5rem;
+}
+
+/* One-line pitch under the name */
+.hero-pitch {
+  font-size: 1.2rem;
+  color: var(--muted);
+  max-width: 32ch;                        /* keeps the pitch to a tidy width */
+}
+
+
+/* ------------------------------------------------------------
+   ABOUT
+   Just a readable paragraph. max-width keeps line length short
+   enough to read comfortably.
+------------------------------------------------------------ */
+.about-text {
+  max-width: 60ch;
+}
+
+
+/* ------------------------------------------------------------
+   EVENTS
+   A plain list (bullets removed) of three events. Each item has
+   a sage left-rule that groups the entries and adds warmth
+   without resorting to numbered markers.
+------------------------------------------------------------ */
+.events {
+  list-style: none;
+  padding: 0;
+}
+
+/* Space between events, with a divider line between them */
+.events > li + li {
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* The sage left-rule + indent that marks each event */
+.event {
+  border-left: 3px solid var(--sage);
+  padding-left: 1.25rem;
+}
+
+.event-name {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+
+/* Maya's role at the event — smaller and sage-toned */
+.event-role {
+  color: var(--sage-deep);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.event-desc {
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+
+/* ------------------------------------------------------------
+   CONTACT (footer)
+   A calm sage band to close the page. Links stay legible with
+   a clear underline and a hover state.
+------------------------------------------------------------ */
+#contact {
+  background-color: #EEF0E7;             /* pale sage-cream */
+  border-top: 1px solid var(--line);
+}
+
+.contact-line {
+  font-size: 1.15rem;
+}
+
+.contact-line a {
+  color: var(--sage-deep);
+  text-decoration-color: var(--sage);    /* softer sage underline */
+  text-underline-offset: 3px;
+}
+
+.contact-line a:hover {
+  color: var(--sage);
+}
+
+/* Location sits just below the email in muted text */
+.contact-place {
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+
+
+/* ------------------------------------------------------------
+   FOCUS STATE (accessibility)
+   A visible sage outline when tabbing with a keyboard, so
+   keyboard users can always see where they are.
+------------------------------------------------------------ */
+a:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+
+/* ------------------------------------------------------------
+   SMALL SCREENS
+   On narrow phones, center the hero and shrink the name so it
+   never overflows.
+------------------------------------------------------------ */
+@media (max-width: 480px) {
+  .hero-inner {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .hero-pitch {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-name {
+    font-size: 2.25rem;
+  }
+}
+
+
+/* ------------------------------------------------------------
+   REDUCED MOTION
+   Respect visitors who prefer minimal motion by disabling any
+   smooth-scroll / transition behavior.
+------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
