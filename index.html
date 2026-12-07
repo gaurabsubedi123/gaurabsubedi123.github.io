@@ -1,140 +1,203 @@
 <!DOCTYPE html>
-<!--
-  Maya Torres — one-page personal website
-  Plain HTML + CSS, no frameworks. All styling lives in style.css.
-  Sections in order: hero (intro), about, events, contact (footer).
--->
 <html lang="en">
 <head>
-  <!-- Character encoding + responsive scaling for phones and tablets -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Browser tab title and a short description for search engines / link previews -->
-  <title>Maya Torres — Event Planner</title>
-  <meta name="description" content="Maya Torres, hospitality student at UNLV and aspiring event planner in Las Vegas, NV." />
-
-  <!-- Google Fonts: Fraunces (elegant serif, used only for the name + headings)
-       and Nunito Sans (clean, readable font for all body text).
-       The preconnect lines just help the fonts load a little faster. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Link to the separate stylesheet -->
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaurab Subedi</title>
+<meta name="description" content="Gaurab Subedi, PhD student in Computer Science at UNLV working on speech recognition.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://gaurabsubedi.com.np/">
 </head>
-
 <body>
 
-  <!-- ============================================================
-       HERO — the big intro: photo, name, and one-line pitch.
-       Uses <header> because it's the top/introductory content.
-  ============================================================= -->
-  <header class="hero">
-    <div class="wrap hero-inner">
+<header>
+  <img src="gaurab.jpg" alt="Photo of Gaurab Subedi" class="photo">
+  <h1>Gaurab Subedi</h1>
+  <p class="sub">PhD student, Computer Science<br>University of Nevada, Las Vegas</p>
+  <p class="links">
+    <a href="mailto:subedigaurab821@gmail.com">Email</a> &middot;
+    <a href="https://scholar.google.com/citations?user=ae8IxvEAAAAJ&amp;hl=en">Google Scholar</a> &middot;
+    <a href="https://github.com/gaurabsubedi123">GitHub</a> &middot;
+    <a href="https://www.linkedin.com/in/gaurabsubedi123/">LinkedIn</a>
+  </p>
+</header>
 
-      <!-- Portrait photo. Swap the file if needed; alt text describes it for
-           screen readers and shows if the image fails to load. -->
-      <img class="hero-photo" src="maya-photo.png" alt="Portrait of Maya Torres" />
+<main>
 
-      <div class="hero-text">
-        <!-- Main page heading: Maya's name -->
-        <h1 class="hero-name">Maya Torres</h1>
+<section id="about">
+<p>
+I am a third-year PhD student in Computer Science at UNLV, advised by
+Dr. Jorge Fonseca Cacho. I work on automatic speech recognition for messy,
+real-world audio. Most of my time goes into daylong home recordings of
+bilingual (English and Spanish) preschoolers, which I work on with
+Dr. Sarah Surrain's lab. These recordings are hard for speech systems:
+children talk differently from adults, families switch languages in the
+middle of a sentence, and there is a lot of background noise and TV.
+</p>
+<p>
+Before speech, I worked on biomedical text and medical imaging, and I still
+help with some of that work in our group. I also teach undergraduate and
+graduate courses at UNLV.
+</p>
+<p class="note">
+I am looking for a speech or audio research internship for summer 2027
+(available May to August).
+</p>
+</section>
 
-        <!-- One-line pitch under the name -->
-        <p class="hero-pitch">
-          Aspiring event planner studying hospitality at UNLV — turning plans
-          into gatherings people remember.
-        </p>
-      </div>
+<section id="news">
+<h2>News</h2>
+<table class="news">
+  <tr><td>2026</td><td>Three posters at AAIC in London.</td></tr>
+  <tr><td>2026</td><td>Co-authored papers at IEEE ITSC and ICSENG.</td></tr>
+  <tr><td>2026</td><td>Received the Roy and Helen Kelsall Scholarship.</td></tr>
+  <tr><td>2025</td><td>Started working on speech in bilingual children's home recordings with Dr. Surrain's lab.</td></tr>
+  <tr><td>2025</td><td>Became president of the Nepalese Student Association at UNLV.</td></tr>
+  <tr><td>2025</td><td>Ran AI and IoT workshops for visiting students from Korea.</td></tr>
+</table>
+</section>
 
-    </div>
-  </header>
+<section id="research">
+<h2>Research</h2>
 
-  <!-- <main> holds the primary content sections of the page -->
-  <main>
+<h3>Speech recognition for bilingual child speech</h3>
+<p class="where">Surrain Lab, UNLV &middot; 2025 to now</p>
+<ul>
+  <li>Compared speech recognition and speaker labeling pipelines on daylong
+  English and Spanish home recordings, checked against human transcripts for
+  each speaker (child, mother, father, others) and each language.
+  This is my first-author paper, now under review.</li>
+  <li>Looking at why speech systems miss Spanish in recordings where families
+  mix the two languages, and changing how the pipeline decides which language
+  is being spoken.</li>
+  <li>Fine-tuning Whisper on bilingual child speech, including the
+  hard-to-understand speech that is usually thrown away before training.</li>
+  <li>Built a small web tool for the lab: researchers upload recordings and
+  get transcripts and error reports for each speaker.</li>
+</ul>
 
-    <!-- ============================================================
-         ABOUT — a short paragraph introducing Maya.
-    ============================================================= -->
-    <section class="section" id="about">
-      <div class="wrap">
-        <h2 class="section-title">About</h2>
-        <p class="about-text">
-          I'm a hospitality management major at the University of Nevada, Las Vegas,
-          drawn to the small details that make an event feel welcoming and run
-          without a hitch. From campus mixers to community fundraisers, I love the
-          work behind the scenes — coordinating vendors, mapping out timelines, and
-          making sure every guest feels looked after. My goal is to build a career
-          planning events that are as warm as they are well-organized.
-        </p>
-      </div>
-    </section>
+<h3>Biomedical text</h3>
+<p class="where">Fonseca Research Group, UNLV &middot; 2024 to now</p>
+<ul>
+  <li>Compared many kinds of models, from classic machine learning to BERT
+  models and LLMs, for finding Alzheimer's biomarkers in clinical trial text.</li>
+  <li>Built a large PubMed text collection and pretrained BERT-style models on
+  it to see how model size and training data change what they learn.</li>
+</ul>
 
-    <!-- ============================================================
-         EVENTS — three events Maya has helped run.
-         Each event is an <article> with a name, her role, and a
-         one-line description. A sage left-rule (styled in CSS)
-         groups them visually without using numbered markers.
-    ============================================================= -->
-    <section class="section" id="events">
-      <div class="wrap">
-        <h2 class="section-title">Events I've helped run</h2>
+<h3>Earlier work</h3>
+<ul>
+  <li>Chest X-ray report generation, my M.S. thesis at the University of
+  South Dakota (2023).
+  <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=ae8IxvEAAAAJ&amp;citation_for_view=ae8IxvEAAAAJ:u5HHmVD_uO8C">thesis</a></li>
+  <li>Sentiment analysis for Nepali, a language with very little labeled data.
+  I labeled 3,000 sentences by hand and trained an LSTM on YouTube comments (2021).
+  <a href="https://ncit.edu.np/storage/downloads/attachment/n6QHDrBYl4w0T2VBVJj9cj7KbZzpkpZECkWrQnlH.pdf">paper</a></li>
+</ul>
+</section>
 
-        <ul class="events">
-          <li>
-            <article class="event">
-              <h3 class="event-name">Rebel Hospitality Networking Night</h3>
-              <p class="event-role">Registration &amp; vendor coordinator</p>
-              <p class="event-desc">
-                Ran the check-in table and helped set up vendor stations for a
-                campus networking evening welcoming roughly 120 students and guests.
-              </p>
-            </article>
-          </li>
+<section id="projects">
+<h2>Projects</h2>
+<ul>
+  <li><b>Offline document search and question answering.</b> A personal project:
+  reads scanned documents with OCR and answers questions about them, fully
+  offline. Every answer points to the page it came from, so you can check it
+  yourself.</li>
+  <li><b>Clinical trial question answering.</b> An LLM tool that answers a fixed
+  set of research questions over a database of Alzheimer's clinical trials,
+  with a simple web interface.</li>
+  <li><b>Alzheimer's research tracker.</b> Collects research updates from
+  places like NIH, FDA, EMA and drug companies and puts them in one place.</li>
+  <li><b>Clothing detection.</b> Detects 30 types of clothing in photos (89%
+  accuracy), plus a "find similar items" search, built at Selcouth.</li>
+  <li><b>Smart traffic lights.</b> Counts vehicles with a camera and changes
+  the light timing, running on an Arduino.</li>
+  <li><b>AR video.</b> Matches keypoints between video frames (SIFT, SURF) to
+  place objects in augmented reality.</li>
+</ul>
+</section>
 
-          <li>
-            <article class="event">
-              <h3 class="event-name">Community Charity Dinner</h3>
-              <p class="event-role">Guest experience &amp; seating lead</p>
-              <p class="event-desc">
-                Managed guest flow and seating for a local fundraising dinner,
-                keeping the evening on schedule from doors open to closing remarks.
-              </p>
-            </article>
-          </li>
+<section id="publications">
+<h2>Publications</h2>
+<ul class="pubs">
+  <li><b>G. Subedi</b>, M. Lavechin, J. R. Fonseca Cacho, S. Surrain.
+  Measuring language environments in Spanish-English bilingual preschoolers:
+  Benchmarking automatic speech recognition on daylong recordings.
+  <i>Under review.</i></li>
+  <li>S. Wahid, <b>G. Subedi</b>, J. R. Fonseca Cacho.
+  20-year enplanement forecasting at Harry Reid International Airport using
+  machine learning and econometric models. <i>IEEE ITSC</i>, 2026.</li>
+  <li>T. Takahashi Rafael, <b>G. Subedi</b>, J. R. Fonseca Cacho.
+  Evaluating the use of sentiment analysis for autobiographical text.
+  <i>ICSENG</i>, 2026.</li>
+  <li>N. X. Leng, S. Arjyal, <b>G. Subedi</b>, J. R. Fonseca Cacho.
+  Predicting neurological disease and distinguishing Alzheimer's disease from
+  mild cognitive impairment using ICD-coded comorbidity patterns.
+  <i>ICSENG</i>, 2026.</li>
+</ul>
 
-          <li>
-            <article class="event">
-              <h3 class="event-name">Spring Cultural Festival</h3>
-              <p class="event-role">Timeline &amp; vendor communications</p>
-              <p class="event-desc">
-                Assisted with the run-of-show and stayed in touch with food and
-                music vendors so each part of the day started right on cue.
-              </p>
-            </article>
-          </li>
-        </ul>
-      </div>
-    </section>
+<h3>Posters</h3>
+<ul class="pubs">
+  <li><b>G. Subedi</b> et al. Biomarker or not: Automated biomarker detection
+  in Alzheimer's clinical trial text. <i>AAIC</i>, London, 2026.</li>
+  <li><b>G. Subedi</b> et al. Automated collection, filtering, ranking, and
+  delivery of Alzheimer's disease clinical research intelligence.
+  <i>AAIC</i>, London, 2026.</li>
+  <li>J. R. Fonseca Cacho, ..., <b>G. Subedi</b> et al. An AI-driven clinical
+  trial and biomarker observatory for Alzheimer's disease drug development.
+  <i>AAIC</i>, London, 2026.</li>
+</ul>
+</section>
 
-  </main>
+<section id="teaching">
+<h2>Teaching</h2>
+<p>Instructor of record at UNLV:</p>
+<ul>
+  <li>CS 140 Agentic AI Programming</li>
+  <li>CS 202 Computer Science II</li>
+  <li>CS 238 Data Science in Python II</li>
+  <li>CSEC 721 Modern Cryptography (graduate)</li>
+</ul>
+<p>Teaching assistant: CS 442/642 Cloud Computing and CS 326 Programming
+Languages at UNLV; CSC 586 Data Mining at the University of South Dakota.</p>
+<p>In 2025 I also ran two month-long AI and IoT workshops for visiting
+undergraduate students from Korea, mostly hands-on work with Raspberry Pi
+and sensors.</p>
+</section>
 
-  <!-- ============================================================
-       CONTACT — public email and location.
-       Uses <footer> since it closes the page. The email is a
-       mailto: link so a click opens the visitor's email app.
-  ============================================================= -->
-  <footer class="section" id="contact">
-    <div class="wrap">
-      <h2 class="section-title">Get in touch</h2>
-      <p class="contact-line">
-        <a href="mailto:maya.torres@example.com">maya.torres@example.com</a>
-      </p>
-      <p class="contact-line contact-place">Las Vegas, NV</p>
-    </div>
-  </footer>
+<section id="background">
+<h2>Background</h2>
+<table>
+  <tr><td>2024 - now</td><td>PhD, Computer Science, University of Nevada, Las Vegas</td></tr>
+  <tr><td>2022 - 2023</td><td>M.S., Computer Science, University of South Dakota</td></tr>
+  <tr><td>2020 - 2022</td><td>AI Engineer, Selcouth Technologies, Nepal (object detection and image search for an online store)</td></tr>
+  <tr><td>2015 - 2019</td><td>B.E., Computer Engineering, Tribhuvan University, Nepal</td></tr>
+</table>
+</section>
+
+<section id="other">
+<h2>Other</h2>
+<ul>
+  <li>President, Nepalese Student Association at UNLV (2025 to now); secretary in 2024</li>
+  <li>Student representative, Differential Fee Committee, UNLV Computer Science (2025-26)</li>
+  <li>Roy and Helen Kelsall Scholarship (2026-27)</li>
+</ul>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Email is the best way to reach me:
+<a href="mailto:subedigaurab821@gmail.com">subedigaurab821@gmail.com</a>.
+I am always happy to talk about speech recognition, child language, or
+teaching, and I try to reply within a few days.</p>
+</section>
+
+</main>
+
+<footer>
+<p>Last updated December 2026.</p>
+</footer>
 
 </body>
 </html>
