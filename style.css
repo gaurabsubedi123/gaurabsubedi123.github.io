@@ -1,71 +1,113 @@
+/* gaurabsubedi123.github.io */
+
+* { box-sizing: border-box; }
+
 body {
-  max-width: 720px;
-  margin: 40px auto;
-  padding: 0 20px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 17px;
-  line-height: 1.55;
-  color: #222;
-  background: #fff;
+  margin: 0;
+  background: #fbfaf7;
+  color: #2b2b2b;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
-a { color: #1a4f9c; }
-a:visited { color: #5a3d8a; }
+a { color: #a2441f; text-decoration: none; }
+a:hover { text-decoration: underline; }
 
-header { overflow: hidden; margin-bottom: 10px; }
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 48px 28px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 56px;
+}
+
+/* left column */
+aside {
+  position: sticky;
+  top: 40px;
+  align-self: start;
+}
 
 .photo {
-  float: right;
-  width: 150px;
-  height: 150px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
   object-fit: cover;
-  margin: 0 0 10px 20px;
-  border: 1px solid #ccc;
+  display: block;
+  margin-bottom: 14px;
 }
 
-h1 { font-size: 30px; font-weight: normal; margin: 0 0 4px; }
-.sub { margin: 0 0 8px; color: #555; }
-.links { margin: 0; }
+aside h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  font-size: 24px;
+  margin: 0 0 4px;
+  color: #1d1d1d;
+}
+
+.sub { margin: 0 0 10px; color: #666; font-size: 14px; }
+.tag { margin: 0 0 16px; font-size: 13px; color: #a2441f; }
+
+.side-links { list-style: none; padding: 0; margin: 0 0 22px; font-size: 14px; }
+.side-links li { margin: 0 0 3px; }
+
+nav {
+  border-top: 1px solid #e6e2da;
+  padding-top: 14px;
+  font-size: 13px;
+}
+nav a { display: block; color: #777; margin-bottom: 4px; }
+nav a:hover { color: #a2441f; text-decoration: none; }
+
+/* right column */
+main { min-width: 0; }
 
 h2 {
-  font-size: 21px;
-  font-weight: normal;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 3px;
-  margin-top: 34px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #a2441f;
+  margin: 40px 0 14px;
 }
+section:first-of-type h2 { margin-top: 4px; }
 
-h3 { font-size: 17px; margin: 18px 0 2px; }
-.where { margin: 0 0 6px; color: #666; font-size: 15px; }
-.note { background: #f4f4ee; padding: 8px 12px; }
+h3 { font-size: 15px; margin: 20px 0 2px; color: #1d1d1d; }
+.where { margin: 0 0 6px; color: #888; font-size: 13px; }
 
-ul { padding-left: 22px; }
-li { margin-bottom: 6px; }
-.pubs li { margin-bottom: 10px; }
+p { margin: 0 0 12px; }
 
-table { border-collapse: collapse; }
-td { vertical-align: top; padding: 3px 0; }
-td:first-child { white-space: nowrap; padding-right: 18px; color: #666; }
-
-footer {
-  margin-top: 40px;
-  padding-top: 8px;
-  border-top: 1px solid #ddd;
-  color: #888;
+.note {
+  border-left: 3px solid #a2441f;
+  background: #f3eee6;
+  padding: 8px 12px;
   font-size: 14px;
 }
 
-@media (max-width: 560px) {
-  body { font-size: 16px; margin-top: 20px; }
-  .photo { float: none; display: block; margin: 0 0 12px; width: 120px; height: 120px; }
+ul { padding-left: 18px; margin: 0 0 12px; }
+li { margin-bottom: 5px; }
+.pubs li { margin-bottom: 9px; }
+
+table { border-collapse: collapse; width: 100%; }
+td { vertical-align: top; padding: 3px 0; }
+td:first-child { white-space: nowrap; padding-right: 20px; color: #999; font-size: 13px; width: 90px; }
+
+footer {
+  margin-top: 48px;
+  padding-top: 10px;
+  border-top: 1px solid #e6e2da;
+  color: #999;
+  font-size: 13px;
 }
 
-.news td:first-child { color: #888; }
-.news td { padding: 2px 18px 2px 0; }
-
-a:hover { text-decoration-thickness: 2px; }
-
-@media print {
-  .photo { width: 100px; height: 100px; }
-  a { color: #000; }
+/* phones */
+@media (max-width: 760px) {
+  .wrap { grid-template-columns: 1fr; gap: 20px; padding: 28px 18px; }
+  aside { position: static; text-align: left; }
+  .photo { width: 96px; height: 96px; }
+  nav { display: none; }
+  .side-links li { display: inline; margin-right: 12px; }
+  td:first-child { width: 48px; padding-right: 12px; }
 }
